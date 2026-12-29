@@ -131,7 +131,12 @@ func encode(in io.Reader, out io.Writer, encoding string, mediatype string) (err
 		return
 	}
 
-	du := dataurl.New(b, mediatype)
+	mt, params, err := mime.ParseMediaType(mediatype)
+	if err != nil {
+		return err
+	}
+	du := dataurl.New(b, mt)
+	du.Params = params
 	du.Encoding = encoding
 
 	_, err = du.WriteTo(out)
